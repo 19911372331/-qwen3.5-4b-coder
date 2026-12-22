@@ -39,19 +39,28 @@
 
 ## 使用方法
 
-### Ollama
+### Ollama（一条命令）
 
 ```bash
-# 从 Hugging Face 下载 GGUF 文件后
+ollama run hf.co/qwen-ysbia/qwen3.5-4b-coder-gguf
+```
+
+Ollama 会直接从 Hugging Face 拉取 Q4_K_M GGUF 并运行，无需先下载。
+
+### Ollama（本地文件 + 中文系统提示）
+
+下载 `Qwen3.5-4B.Q4_K_M.gguf` 后，在同目录建 `Modelfile`：
+
+```
+FROM ./Qwen3.5-4B.Q4_K_M.gguf
+SYSTEM "你是一个写代码助手，用中文回答，代码给出完整可运行示例。"
+```
+
+然后：
+
+```bash
 ollama create qwen35-coder -f Modelfile
 ollama run qwen35-coder
-```
-
-Modelfile 示例：
-
-```
-FROM ./qwen35-4b-coder-q4_k_m.gguf
-SYSTEM "你是一个写代码助手，用中文回答，代码给出完整可运行示例。"
 ```
 
 ### LM Studio
