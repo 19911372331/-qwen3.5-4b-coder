@@ -28,7 +28,7 @@ pipeline_tag: text-generation
 - **方法**：Unsloth 16-bit LoRA r=16（官方不推荐 Qwen3.5 用 4-bit QLoRA），seq 2048，batch 2×grad accum 4，lr 2e-4 余弦，1 epoch 387 步
 - **硬件**：Google Colab 免费 Tesla T4，训练 80.0 分钟，峰值显存 11.03GB
 - **结果**：loss 步 10 = 0.454703 → 步 380 = 0.267270（最后记录）；GGUF q4_k_m 文件 `Qwen3.5-4B.Q4_K_M.gguf`，2.622GB，纯文本（mmproj 导出失败，不影响文本使用）；4 题中文代码审查回答均正确
-- **代码与复现**：<!-- TODO: 回填 GitHub 链接 --> `https://github.com/<用户名>/<仓库名>`（占位符）
+- **代码与复现**：[GitHub 仓库（含 Colab 训练笔记本）](https://github.com/19911372331/-qwen3.5-4b-coder)
 
 ## 使用方法
 
